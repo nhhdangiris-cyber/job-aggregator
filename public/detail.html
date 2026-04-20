@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Việc Làm - JobHub Vietnam</title>
+  <meta name="description" content="Xem chi tiết tin tuyển dụng việc làm">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* ============================================================
+       Detail Page Styles
+       ============================================================ */
+    .detail-page { padding-top: 100px; min-height: 100vh; }
+    
+    .detail-container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
+    
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--primary); font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; margin-bottom: 1.5rem;
+      padding: 0.6rem 1.2rem; border-radius: 12px;
+      background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.15);
+      transition: all 0.3s ease; cursor: pointer;
+    }
+    .back-btn:hover { background: rgba(99,102,241,0.15); transform: translateX(-4px); }
+
+    /* Job Header Card */
+    .detail-header {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem;
+      backdrop-filter: blur(20px);
+    }
+    .detail-header-top { display: flex; gap: 1.5rem; align-items: flex-start; }
+    .detail-logo {
+      width: 80px; height: 80px; border-radius: 16px; overflow: hidden;
+      background: rgba(99,102,241,0.1); display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; border: 1px solid var(--border);
+    }
+    .detail-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .detail-logo-placeholder { font-size: 2rem; }
+    .detail-header-info { flex: 1; min-width: 0; }
+    .detail-title {
+      font-size: 1.6rem; font-weight: 800; color: var(--text);
+      line-height: 1.3; margin-bottom: 0.5rem;
+    }
+    .detail-company {
+      font-size: 1.1rem; color: var(--primary); font-weight: 600;
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 0.4rem;
+    }
+    .detail-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.8rem; margin-top: 1rem;
+    }
+    .detail-meta-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1rem; border-radius: 12px;
+      background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.1);
+      font-size: 0.9rem;
+    }
+    .detail-meta-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .detail-meta-label { color: var(--text-secondary); font-size: 0.8rem; }
+    .detail-meta-value { color: var(--text); font-weight: 600; }
+
+    .detail-source-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.8rem;
+      font-weight: 700; background: linear-gradient(135deg,var(--primary),var(--secondary));
+      color: #fff; margin-top: 1rem;
+    }
+    .detail-original-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.8rem;
+      font-weight: 600; color: var(--text-secondary); text-decoration: none;
+      border: 1px solid var(--border); margin-top: 1rem; margin-left: 0.5rem;
+      transition: all 0.3s;
+    }
+    .detail-original-link:hover { color: var(--primary); border-color: var(--primary); }
+
+    /* Content Sections */
+    .detail-section {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem;
+      backdrop-filter: blur(20px);
+    }
+    .detail-section-title {
+      font-size: 1.2rem; font-weight: 700; color: var(--text);
+      margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;
+      padding-bottom: 0.8rem; border-bottom: 2px solid rgba(99,102,241,0.15);
+    }
+    .detail-section-title .section-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg,var(--primary),var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff;
+    }
+    .detail-content {
+      color: var(--text-secondary); line-height: 1.8; font-size: 0.95rem;
+    }
+    .detail-content ul, .detail-content ol {
+      padding-left: 1.5rem; margin: 0.5rem 0;
+    }
+    .detail-content li { margin-bottom: 0.4rem; }
+    .detail-content p { margin-bottom: 0.8rem; }
+    .detail-content strong, .detail-content b { color: var(--text); }
+    .detail-content h3, .detail-content h4 {
+      color: var(--text); margin: 1rem 0 0.5rem; font-weight: 700;
+    }
+    .detail-content table {
+      width: 100%; border-collapse: collapse; margin: 1rem 0;
+    }
+    .detail-content td, .detail-content th {
+      border: 1px solid var(--border); padding: 0.5rem 0.8rem;
+      text-align: left; font-size: 0.9rem;
+    }
+    .detail-content a { color: var(--primary); text-decoration: underline; }
+
+    /* Loading skeleton */
+    .detail-loading {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 4rem 2rem; text-align: center;
+    }
+    .detail-loading .spinner { width: 48px; height: 48px; margin-bottom: 1.5rem; }
+    .detail-loading p { color: var(--text-secondary); font-size: 1rem; }
+    .skeleton-pulse {
+      background: linear-gradient(90deg, rgba(99,102,241,0.05) 25%, rgba(99,102,241,0.1) 50%, rgba(99,102,241,0.05) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s ease-in-out infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    .skeleton-line { height: 16px; margin-bottom: 0.8rem; border-radius: 8px; }
+    .skeleton-line:nth-child(1) { width: 90%; }
+    .skeleton-line:nth-child(2) { width: 75%; }
+    .skeleton-line:nth-child(3) { width: 85%; }
+    .skeleton-line:nth-child(4) { width: 60%; }
+
+    /* Apply button */
+    .apply-bar {
+      position: sticky; bottom: 0; left: 0; right: 0;
+      background: rgba(15,15,25,0.95); backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border); padding: 1rem 2rem;
+      display: flex; justify-content: center; gap: 1rem; z-index: 100;
+    }
+    .apply-btn {
+      padding: 0.9rem 2.5rem; border-radius: 14px; font-weight: 700;
+      font-size: 1rem; cursor: pointer; border: none;
+      background: linear-gradient(135deg,var(--primary),var(--accent));
+      color: #fff; transition: all 0.3s; box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+    }
+    .apply-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,102,241,0.5); }
+    .share-btn {
+      padding: 0.9rem 1.5rem; border-radius: 14px; font-weight: 600;
+      font-size: 1rem; cursor: pointer; border: 1px solid var(--border);
+      background: transparent; color: var(--text); transition: all 0.3s;
+    }
+    .share-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .scrape-error { color: var(--accent); padding: 1rem; text-align: center; }
+    .scrape-error a { color: var(--primary); }
+
+    @media (max-width: 640px) {
+      .detail-header-top { flex-direction: column; align-items: center; text-align: center; }
+      .detail-title { font-size: 1.3rem; }
+      .detail-meta-grid { grid-template-columns: 1fr; }
+      .apply-bar { flex-direction: column; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Job<span class="logo-accent">Hub</span></span>
+        </a>
+        <nav class="nav">
+          <a href="/" class="nav-btn">← Quay Lại Danh Sách</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Detail Page -->
+  <main class="detail-page" id="detail-page">
+    <div class="detail-container">
+      <a href="/" class="back-btn" id="back-btn">← Quay lại danh sách việc làm</a>
+
+      <!-- Job Header (filled by JS) -->
+      <div id="job-header"></div>
+
+      <!-- Content Loading -->
+      <div class="detail-section" id="content-loading">
+        <div class="detail-loading">
+          <div class="spinner"></div>
+          <p>Đang tải nội dung chi tiết từ trang tuyển dụng...</p>
+          <div style="width: 100%; margin-top: 1.5rem;">
+            <div class="skeleton-line skeleton-pulse"></div>
+            <div class="skeleton-line skeleton-pulse"></div>
+            <div class="skeleton-line skeleton-pulse"></div>
+            <div class="skeleton-line skeleton-pulse"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Sections (filled by JS) -->
+      <div id="detail-sections"></div>
+    </div>
+  </main>
+
+  <!-- Apply Bar -->
+  <div class="apply-bar" id="apply-bar" style="display: none;">
+    <button class="apply-btn" id="apply-btn">📩 Xem Trên Trang Gốc & Ứng Tuyển</button>
+    <button class="share-btn" id="share-btn">🔗 Chia Sẻ</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    // ============================================================
+    // Job Detail Page Logic
+    // ============================================================
+    const jobId = window.location.pathname.split('/').pop();
+
+    const contentLoading = document.getElementById('content-loading');
+    const jobHeaderEl = document.getElementById('job-header');
+    const detailSections = document.getElementById('detail-sections');
+    const applyBar = document.getElementById('apply-bar');
+    const applyBtn = document.getElementById('apply-btn');
+    const shareBtn = document.getElementById('share-btn');
+    const toastContainer = document.getElementById('toast-container');
+
+    let currentJob = null;
+
+    function esc(str) {
+      if (!str) return '';
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function showToast(msg, type = 'info') {
+      const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+      const t = document.createElement('div');
+      t.className = `toast ${type}`;
+      t.innerHTML = `<span>${icons[type]||''}</span><span>${msg}</span>`;
+      toastContainer.appendChild(t);
+      setTimeout(() => { t.classList.add('removing'); setTimeout(() => t.remove(), 300); }, 4000);
+    }
+
+    // Render job header with basic info
+    function renderHeader(job) {
+      const logoHtml = job.logo_url
+        ? `<img src="${esc(job.logo_url)}" alt="" onerror="this.parentElement.innerHTML='<span class=\\'detail-logo-placeholder\\'>🏢</span>'">`
+        : '<span class="detail-logo-placeholder">🏢</span>';
+
+      document.title = `${job.title} - ${job.company || 'JobHub Vietnam'}`;
+
+      jobHeaderEl.innerHTML = `
+        <div class="detail-header">
+          <div class="detail-header-top">
+            <div class="detail-logo">${logoHtml}</div>
+            <div class="detail-header-info">
+              <h1 class="detail-title">${esc(job.title)}</h1>
+              <div class="detail-company">🏢 ${esc(job.company || 'Công ty')}</div>
+              <div class="detail-meta-grid">
+                <div class="detail-meta-item">
+                  <span class="detail-meta-icon">💰</span>
+                  <div>
+                    <div class="detail-meta-label">Mức lương</div>
+                    <div class="detail-meta-value">${esc(job.salary || 'Thỏa thuận')}</div>
+                  </div>
+                </div>
+                <div class="detail-meta-item">
+                  <span class="detail-meta-icon">📍</span>
+                  <div>
+                    <div class="detail-meta-label">Địa điểm</div>
+                    <div class="detail-meta-value">${esc(job.location || 'Toàn quốc')}</div>
+                  </div>
+                </div>
+                ${job.experience ? `
+                <div class="detail-meta-item">
+                  <span class="detail-meta-icon">👤</span>
+                  <div>
+                    <div class="detail-meta-label">Kinh nghiệm</div>
+                    <div class="detail-meta-value">${esc(job.experience)} năm</div>
+                  </div>
+                </div>` : ''}
+                ${job.deadline ? `
+                <div class="detail-meta-item">
+                  <span class="detail-meta-icon">📅</span>
+                  <div>
+                    <div class="detail-meta-label">Hạn nộp</div>
+                    <div class="detail-meta-value">${esc(job.deadline)}</div>
+                  </div>
+                </div>` : ''}
+              </div>
+              <div style="margin-top: 1rem;">
+                <span class="detail-source-badge">📡 ${esc(job.source)}</span>
+                <a href="${esc(job.detail_url)}" target="_blank" rel="noopener" class="detail-original-link">
+                  🔗 Xem bài gốc
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render content sections
+    function renderDetail(job) {
+      contentLoading.style.display = 'none';
+
+      const sections = [];
+
+      if (job.full_content) {
+        sections.push(`
+          <div class="detail-section">
+            <div class="detail-section-title">
+              <span class="section-icon">📋</span> Mô Tả Công Việc
+            </div>
+            <div class="detail-content">${job.full_content}</div>
+          </div>
+        `);
+      }
+
+      if (job.full_requirements) {
+        sections.push(`
+          <div class="detail-section">
+            <div class="detail-section-title">
+              <span class="section-icon">✅</span> Yêu Cầu Ứng Viên
+            </div>
+            <div class="detail-content">${job.full_requirements}</div>
+          </div>
+        `);
+      }
+
+      if (job.full_benefits) {
+        sections.push(`
+          <div class="detail-section">
+            <div class="detail-section-title">
+              <span class="section-icon">🎁</span> Quyền Lợi
+            </div>
+            <div class="detail-content">${job.full_benefits}</div>
+          </div>
+        `);
+      }
+
+      if (job.contact_info) {
+        sections.push(`
+          <div class="detail-section">
+            <div class="detail-section-title">
+              <span class="section-icon">📞</span> Thông Tin Liên Hệ
+            </div>
+            <div class="detail-content">${job.contact_info}</div>
+          </div>
+        `);
+      }
+
+      if (sections.length === 0) {
+        sections.push(`
+          <div class="detail-section">
+            <div class="detail-section-title">
+              <span class="section-icon">📋</span> Thông Tin Việc Làm
+            </div>
+            <div class="detail-content">
+              <p style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                Không thể tải nội dung chi tiết từ trang gốc.<br>
+                <a href="${esc(job.detail_url)}" target="_blank" 
+                   style="color: var(--primary); font-weight: 600; text-decoration: underline; display: inline-block; margin-top: 1rem;">
+                  👉 Xem chi tiết trên ${esc(job.source)} →
+                </a>
+              </p>
+            </div>
+          </div>
+        `);
+      }
+
+      detailSections.innerHTML = sections.join('');
+
+      // Show apply bar
+      applyBar.style.display = 'flex';
+    }
+
+    // ============================================================
+    // Load Flow
+    // ============================================================
+    async function loadJob() {
+      try {
+        // Step 1: Load basic job info (instant)
+        const res = await fetch(`/api/jobs/${jobId}`);
+        if (!res.ok) throw new Error('Job not found');
+        currentJob = await res.json();
+        renderHeader(currentJob);
+
+        // If already has cached content, show it
+        if (currentJob.full_content && currentJob.detail_scraped_at) {
+          renderDetail(currentJob);
+          return;
+        }
+
+        // Step 2: Scrape detail content (may take a few seconds)
+        const detailRes = await fetch(`/api/jobs/${jobId}/detail`, { method: 'POST' });
+        if (detailRes.ok) {
+          const detailedJob = await detailRes.json();
+          currentJob = detailedJob;
+          renderDetail(detailedJob);
+        } else {
+          renderDetail(currentJob);
+        }
+      } catch (err) {
+        console.error('Error loading job:', err);
+        contentLoading.innerHTML = `
+          <div class="detail-loading">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">😵</div>
+            <p>Không tìm thấy tin tuyển dụng này</p>
+            <a href="/" class="back-btn" style="margin-top: 1rem;">← Quay lại</a>
+          </div>
+        `;
+      }
+    }
+
+    // Event handlers
+    applyBtn.addEventListener('click', () => {
+      if (currentJob?.detail_url) window.open(currentJob.detail_url, '_blank');
+    });
+
+    shareBtn.addEventListener('click', () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: currentJob?.title, url });
+      } else {
+        navigator.clipboard.writeText(url).then(() => showToast('Đã sao chép link!', 'success'));
+      }
+    });
+
+    // Go
+    loadJob();
+  </script>
+</body>
+</html>

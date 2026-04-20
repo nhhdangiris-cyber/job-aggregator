@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobHub Vietnam - Tổng Hợp Việc Làm Mới Nhất</title>
+  <meta name="description" content="Tổng hợp tin tuyển dụng mới nhất từ TopCV, VietnamWorks, CareerBuilder, TimViecNhanh, ViecLam24h, CareerViet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo" id="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Job<span class="logo-accent">Hub</span></span>
+        </a>
+        <nav class="nav">
+          <button class="nav-btn active" data-section="home" id="nav-home">Trang Chủ</button>
+          <button class="nav-btn" data-section="jobs" id="nav-jobs">Việc Làm</button>
+        </nav>
+        <div class="header-actions">
+          <button class="btn-scrape" id="btn-scrape" title="Cập nhật dữ liệu mới">
+            <span class="scrape-icon">🔄</span>
+            <span class="scrape-text">Cập Nhật</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">🚀 Nền tảng tuyển dụng #1 Việt Nam</div>
+        <h1 class="hero-title">
+          Tìm việc làm <span class="gradient-text">hoàn hảo</span> cho bạn
+        </h1>
+        <p class="hero-subtitle">
+          Tổng hợp hàng nghìn tin tuyển dụng mới nhất từ <strong>6 trang web hàng đầu</strong> — 
+          TopCV, VietnamWorks, CareerBuilder, TimViecNhanh, ViecLam24h, CareerViet
+        </p>
+
+        <!-- Search Bar -->
+        <div class="search-box" id="search-box">
+          <div class="search-input-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="search-input" 
+                   placeholder="Tìm kiếm vị trí, công ty, kỹ năng..." autocomplete="off">
+          </div>
+          <div class="search-location-wrapper">
+            <span class="location-icon">📍</span>
+            <input type="text" class="search-location" id="search-location" 
+                   placeholder="Địa điểm..." autocomplete="off">
+          </div>
+          <button class="search-btn" id="search-btn">Tìm Kiếm</button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats" id="quick-stats">
+          <div class="stat-item">
+            <span class="stat-number" id="stat-total">0</span>
+            <span class="stat-label">Việc làm</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" id="stat-sources">6</span>
+            <span class="stat-label">Nguồn dữ liệu</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number" id="stat-updated">--</span>
+            <span class="stat-label">Cập nhật lúc</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source Cards Section -->
+  <section class="sources-section" id="sources-section">
+    <div class="container">
+      <h2 class="section-title">Nguồn Tuyển Dụng</h2>
+      <div class="sources-grid" id="sources-grid">
+        <button class="source-card active" data-source="all" id="source-all">
+          <div class="source-icon">🌐</div>
+          <div class="source-name">Tất Cả</div>
+          <div class="source-count" id="count-all">0</div>
+        </button>
+        <button class="source-card" data-source="TopCV" id="source-topcv">
+          <div class="source-icon">💼</div>
+          <div class="source-name">TopCV</div>
+          <div class="source-count" id="count-TopCV">0</div>
+        </button>
+        <button class="source-card" data-source="VietnamWorks" id="source-vietnamworks">
+          <div class="source-icon">🏢</div>
+          <div class="source-name">VietnamWorks</div>
+          <div class="source-count" id="count-VietnamWorks">0</div>
+        </button>
+        <button class="source-card" data-source="CareerBuilder" id="source-careerbuilder">
+          <div class="source-icon">🔧</div>
+          <div class="source-name">CareerBuilder</div>
+          <div class="source-count" id="count-CareerBuilder">0</div>
+        </button>
+        <button class="source-card" data-source="TimViecNhanh" id="source-timviecnhanh">
+          <div class="source-icon">⚡</div>
+          <div class="source-name">TimViecNhanh</div>
+          <div class="source-count" id="count-TimViecNhanh">0</div>
+        </button>
+        <button class="source-card" data-source="ViecLam24h" id="source-vieclam24h">
+          <div class="source-icon">🕐</div>
+          <div class="source-name">ViecLam24h</div>
+          <div class="source-count" id="count-ViecLam24h">0</div>
+        </button>
+        <button class="source-card" data-source="CareerViet" id="source-careerviet">
+          <div class="source-icon">🇻🇳</div>
+          <div class="source-name">CareerViet</div>
+          <div class="source-count" id="count-CareerViet">0</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jobs List Section -->
+  <section class="jobs-section" id="jobs-section">
+    <div class="container">
+      <div class="jobs-header">
+        <h2 class="section-title" id="jobs-title">Việc Làm Mới Nhất</h2>
+        <div class="jobs-meta" id="jobs-meta">
+          Hiển thị <span id="showing-count">0</span> / <span id="total-count">0</span> việc làm
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div class="loading-state" id="loading-state" style="display: none;">
+        <div class="spinner"></div>
+        <p>Đang tải dữ liệu...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" style="display: none;">
+        <div class="empty-icon">📭</div>
+        <h3>Chưa có dữ liệu</h3>
+        <p>Nhấn nút <strong>"Cập Nhật"</strong> để thu thập tin tuyển dụng mới nhất</p>
+        <button class="btn-primary" id="btn-scrape-empty">Bắt Đầu Thu Thập</button>
+      </div>
+
+      <!-- Jobs Grid -->
+      <div class="jobs-grid" id="jobs-grid"></div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination" style="display: none;">
+        <button class="page-btn" id="prev-page" disabled>← Trước</button>
+        <div class="page-numbers" id="page-numbers"></div>
+        <button class="page-btn" id="next-page">Sau →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scraping Modal -->
+  <div class="modal-overlay" id="modal-overlay" style="display: none;">
+    <div class="modal" id="scrape-modal">
+      <div class="modal-header">
+        <h3>🔄 Đang Thu Thập Dữ Liệu</h3>
+      </div>
+      <div class="modal-body">
+        <div class="scrape-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-text" id="progress-text">Đang kết nối tới các trang tuyển dụng...</p>
+        </div>
+        <div class="scrape-sources" id="scrape-sources">
+          <div class="scrape-source-item" data-src="TopCV">
+            <span class="source-status pending">⏳</span> TopCV
+          </div>
+          <div class="scrape-source-item" data-src="VietnamWorks">
+            <span class="source-status pending">⏳</span> VietnamWorks
+          </div>
+          <div class="scrape-source-item" data-src="CareerBuilder">
+            <span class="source-status pending">⏳</span> CareerBuilder
+          </div>
+          <div class="scrape-source-item" data-src="TimViecNhanh">
+            <span class="source-status pending">⏳</span> TimViecNhanh
+          </div>
+          <div class="scrape-source-item" data-src="ViecLam24h">
+            <span class="source-status pending">⏳</span> ViecLam24h
+          </div>
+          <div class="scrape-source-item" data-src="CareerViet">
+            <span class="source-status pending">⏳</span> CareerViet
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">⚡</span>
+          <span>Job<span class="logo-accent">Hub</span> Vietnam</span>
+        </div>
+        <p class="footer-text">Tổng hợp việc làm từ TopCV, VietnamWorks, CareerBuilder, TimViecNhanh, ViecLam24h, CareerViet</p>
+        <p class="footer-copyright">© 2026 JobHub Vietnam. Tất cả dữ liệu thuộc quyền sở hữu của các trang web gốc.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Connect Đà Nẵng | Tuyển dụng & Tìm việc làm</title>
+    <link rel="stylesheet" href="demo_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">JOB CONNECT</div>
+        <nav>
+            <ul>
+                <li><a href="#">Việc làm</a></li>
+                <li><a href="#">Công ty</a></li>
+                <li><a href="#">CV / Hồ sơ</a></li>
+                <li><a href="#">Cẩm nang</a></li>
+            </ul>
+        </nav>
+        <div class="auth-btns">
+            <button class="btn btn-primary"><i class="fa fa-upload"></i> Đăng CV ngay</button>
+        </div>
+    </header>
+
+    <!-- Horizontal Category Bar -->
+    <div class="horizontal-nav-container">
+        <div class="category-scroll" id="horizontal-categories">
+            <!-- Dữ liệu sẽ được render từ JS để đảm bảo logic lọc -->
+        </div>
+    </div>
+
+    <main>
+        <!-- Banner Ngang Chính (Graphic) -->
+        <div class="banner banner-horizontal" style="margin-top: 0; border-radius: 0 0 40px 40px;">
+            <img src="banner_h.png" alt="Main Banner">
+            <div style="position: absolute; top: 50%; left: 8%; transform: translateY(-50%); color: white;">
+                <h2 style="font-size: 2.2rem; text-shadow: 0 2px 10px rgba(0,0,0,0.3);">Việc làm chất - Phất tại Đà Nẵng</h2>
+                <p style="opacity: 0.9;">Hơn 5,000+ vị trí đang chờ đợi Sếp duyệt!</p>
+            </div>
+        </div>
+
+        <!-- Hero Search Section -->
+        <section class="hero">
+            <h1>Sếp Đăng muốn tìm <span>Việc làm</span> gì hôm nay?</h1>
+            <div class="search-container">
+                <div class="search-input-group">
+                    <i class="fa fa-search"></i>
+                    <input type="text" id="keyword-search" placeholder="Vị trí tuyển dụng, kỹ năng...">
+                </div>
+                <div class="search-input-group">
+                    <i class="fa fa-map-marker-alt"></i>
+                    <select id="district-filter">
+                        <option value="">Tất cả Quận/Huyện</option>
+                        <option value="Quận Hải Châu">Hải Châu</option>
+                        <option value="Quận Thanh Khê">Thanh Khê</option>
+                        <option value="Quận Liên Chiểu">Liên Chiểu</option>
+                        <option value="Quận Sơn Trà">Sơn Trà</option>
+                        <option value="Quận Ngũ Hành Sơn">Ngũ Hành Sơn</option>
+                        <option value="Quận Cẩm Lệ">Cẩm Lệ</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="search-btn">Tìm kiếm</button>
+            </div>
+            
+            <!-- Nút Lọc Nhanh Lương Cao -->
+            <div style="margin-top: 20px; display: flex; justify-content: center; gap: 15px;">
+                <button class="btn" id="high-salary-toggle" style="background: rgba(16, 185, 129, 0.1); color: #10B981; border: 1px solid #10B981; font-weight: 600;">
+                    <i class="fa fa-dollar-sign"></i> Lương trên 20 Triệu
+                </button>
+                <button class="btn" onclick="alert('Tính năng đang đồng bộ từ các Group Facebook thưa Sếp!')" style="background: rgba(0, 122, 255, 0.1); color: var(--primary); border: 1px solid var(--primary); font-weight: 600;">
+                    <i class="fa fa-bolt"></i> Tuyển gấp hôm nay
+                </button>
+            </div>
+        </section>
+
+        <!-- Module Việc Làm Gấp (Slider) -->
+        <section id="urgent-section" style="padding: 40px 8% 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="font-size: 1.8rem;"><i class="fa fa-fire" style="color: #EF4444;"></i> Việc làm Tuyển Gấp</h2>
+                <div class="slider-controls">
+                    <button class="slider-btn" id="prev-urgent"><i class="fa fa-chevron-left"></i></button>
+                    <button class="slider-btn" id="next-urgent"><i class="fa fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="urgent-slider-container">
+                <div class="urgent-slider-track" id="urgent-jobs-container">
+                    <!-- 9 jobs render here -->
+                </div>
+            </div>
+        </section>
+
+        <div class="main-layout" style="display: grid; grid-template-columns: 1fr 320px; gap: 40px; padding: 40px 8%;">
+            <div class="content-side">
+                <div class="section-title" style="margin-bottom: 30px;">
+                    <h2 style="font-size: 1.8rem;">Việc làm đề xuất cho Sếp</h2>
+                </div>
+                <div class="jobs-grid" id="jobs-container" style="display: grid; gap: 20px;">
+                    <!-- Jobs render here -->
+                </div>
+            </div>
+
+            <!-- Sidebar with Graphic Banners -->
+            <aside class="sidebar">
+                <div class="banner banner-vertical">
+                    <img src="banner_v1.png" alt="IT Jobs Banner">
+                </div>
+                <div class="banner banner-vertical">
+                    <img src="banner_v2.png" alt="Driver Jobs Banner">
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Modal Chi tiết -->
+    <div id="job-detail-modal" class="popup-overlay">
+        <div class="popup-content" style="max-width: 750px; text-align: left;">
+            <span class="close-modal" style="position: absolute; top: 20px; right: 30px; font-size: 2rem; cursor: pointer;">&times;</span>
+            <div id="modal-content-body"></div>
+        </div>
+    </div>
+
+    <footer style="background: #1E293B; color: white; padding: 80px 8% 40px; margin-top: 100px;">
+        <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px;">
+            <div>
+                <h3 style="margin-bottom: 20px;">JOB CONNECT</h3>
+                <p style="opacity: 0.7;">Công cụ tổng hợp việc làm hàng đầu Đà Nẵng.</p>
+            </div>
+            <div>
+                <h4>Liên hệ quảng cáo</h4>
+                <p style="opacity: 0.7; margin-top: 15px;">Hotline: Sếp Đăng</p>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 50px; padding-top: 30px; font-size: 0.9rem; opacity: 0.6;">
+            &copy; 2026 Job Connect Đà Nẵng. Made with ❤️ by Thư ký AI.
+        </div>
+    </footer>
+
+    <script src="demo_app.js"></script>
+</body>
+</html>
